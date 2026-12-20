@@ -488,7 +488,7 @@ _REGISTRY = {
 
 ### 10.1 风神 MCP 工具契约（`tools/list` 实测返回，非伪造）
 
-代码位置：[fengshenbi_provider.py](file:///Users/bytedance/Desktop/graduation%20project/src/datasource/fengshenbi_provider.py) 中的 `MCP_TOOLS` 常量。实测 `tools/list` 返回 4 个工具，其中 3 个为业务取数工具：
+代码位置：[fengshenbi_provider.py](../src/datasource/fengshenbi_provider.py) 中的 `MCP_TOOLS` 常量。实测 `tools/list` 返回 4 个工具，其中 3 个为业务取数工具：
 
 | 本系统能力 | MCP 工具名 | 入参 | 说明 |
 |------------|-----------|------|------|
@@ -508,7 +508,7 @@ _REGISTRY = {
 - **分区字段强制筛选**：凡 `isPartitionField=1` 的字段**必须**在 `WHERE` 中筛选，否则服务端拒绝执行；缺省时自动注入 `` `[分区字段ID]`='${last_date}' ``（多个分区字段都要筛）。日期字段优先匹配用户输入同名，找不到再匹配 `pdate`。
 - **已聚合字段**：`isAggregated=1` 的字段不要再套 `SUM/COUNT` 等聚合函数。
 
-转译由 [_to_aeolus_sql](file:///Users/bytedance/Desktop/graduation%20project/src/datasource/fengshenbi_provider.py) 在执行前自动完成（表名→`[数据集ID]`、列名→`[列ID]`、分区字段补 `WHERE`），转译后的 SQL 会以 `transpiled_sql` 回传，便于审计与答辩展示。
+转译由 [_to_aeolus_sql](../src/datasource/fengshenbi_provider.py) 在执行前自动完成（表名→`[数据集ID]`、列名→`[列ID]`、分区字段补 `WHERE`），转译后的 SQL 会以 `transpiled_sql` 回传，便于审计与答辩展示。
 
 ### 10.3 真实传输机制：MCP SSE transport（已实测打通）
 
@@ -751,7 +751,7 @@ curl -X POST http://localhost:5001/api/datasource/query \
 - **安全**：密钥黑名单（api_key/token/jwt/secret/password 等）递归脱敏；SQL 不记全文，只记长度 + 前 200 字符预览；问题文本截断 200 字符；
 - **容错**：审计写入全程 try/except，任何审计故障都不阻断问数主链路。
 
-代码落点：[audit.py](file:///Users/bytedance/Desktop/graduation%20project/src/utils/audit.py)。
+代码落点：[audit.py](../src/utils/audit.py)。
 
 ### 12.2 事件类型
 
@@ -842,7 +842,7 @@ tail -f logs/audit/audit-$(date +%Y%m%d).jsonl
 
 ### 14.2 企业版应受权限控制的操作（预留点）
 
-权限点定义在 [audit.py](file:///Users/bytedance/Desktop/graduation%20project/src/utils/audit.py) 的 `PERMISSION_POINTS`（均标记 `implemented: False`）：
+权限点定义在 [audit.py](../src/utils/audit.py) 的 `PERMISSION_POINTS`（均标记 `implemented: False`）：
 
 | 权限点 | 操作 | 建议角色 |
 |--------|------|----------|

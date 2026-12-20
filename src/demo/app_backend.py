@@ -1,5 +1,5 @@
 """
-毕设前端配套 Flask 后端 API（支持 Mock 模式 + 真实 LLM 模式）
+前端配套 Flask 后端 API（支持 Mock 模式 + 真实 LLM 模式）
 启动: 项目根目录执行
   python3 -m src.demo.app_backend
 默认端口 5001（避免和旧的 5000 冲突）。
@@ -76,7 +76,7 @@ _try_load_real_pipelines()
 
 # ---------- Mock 模式的"正确 SQL 题库"（对应前端 7 个预设问题 + chat 常用问题） ----------
 # 用关键词模糊匹配；命中后直接给"实验组"正确 SQL 并真实执行 retail.db
-# 这些 SQL 来自评测结果 experiment_results.csv（也就是毕业设计的对照组正确答案）
+# 这些 SQL 来自评测结果 experiment_results.csv（语义组的正确答案）
 MOCK_CORRECT_SQL_BANK = [
     {
         "id": "Q01",

@@ -1,12 +1,13 @@
 """
-LLM 连通性验证脚本 - 直接用绝对路径加载 .env
+LLM 连通性验证脚本 - 从项目根目录加载 .env
 """
 import os
 import sys
 
-ENV_PATH = "/Users/bytedance/Desktop/graduation project/.env"
-os.chdir("/Users/bytedance/Desktop/graduation project")
-sys.path.insert(0, "/Users/bytedance/Desktop/graduation project")
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+ENV_PATH = os.path.join(ROOT, ".env")
+os.chdir(ROOT)
+sys.path.insert(0, ROOT)
 
 # 加载.env 到 os.environ
 if os.path.exists(ENV_PATH):

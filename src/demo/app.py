@@ -1,5 +1,5 @@
 """
-毕业设计 Demo：基线 vs 实验组 左右对比界面
+离线 Demo：基线 vs 语义增强 左右对比界面
 运行: python3 -m src.demo.app
 然后浏览器打开 http://localhost:5000
 """
@@ -121,7 +121,7 @@ def ask():
 
 if __name__ == "__main__":
     print("=" * 60)
-    print("  🎓 毕业设计 Demo - 指标语义层增强Text-to-SQL")
+    print("  🎓 语义增强 Text-to-SQL Demo")
     print("  浏览器打开: http://localhost:5000")
     print("=" * 60)
     app.run(host="0.0.0.0", port=5000, debug=False)
